@@ -1,0 +1,2144 @@
+{
+ "_": "buttons from the old Russian mod (blurry vector lettering) redrawn in the game fonts",
+ "AFKreroll.png": {
+  "mode": "panel",
+  "text": "РЕРОЛЛ",
+  "erase": "clear",
+  "box": [
+   0,
+   37,
+   47,
+   50
+  ],
+  "outline": "auto"
+ },
+ "AFKsplice.png": {
+  "mode": "panel",
+  "text": "СЛИТЬ",
+  "erase": "clear",
+  "box": [
+   0,
+   59,
+   54,
+   71
+  ],
+  "outline": "auto"
+ },
+ "ChestB1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "БЫСТРО",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB2.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "БЫСТРО",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB3.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "СЛОЖИТЬ",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB4.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 15,
+  "text": "ЕЩЁ МЕСТО",
+  "box": [
+   5,
+   42,
+   84,
+   58
+  ],
+  "clear": [
+   [
+    5,
+    44,
+    84,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    5,
+    84
+   ]
+  ],
+  "limit": 100,
+  "halo": "#3e7fc3",
+  "halo_drop": 0,
+  "skip": [
+   "#3e7fc3"
+  ]
+ },
+ "ChestB6.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "РАЗДЕЛИТЬ",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB7.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "РАЗДЕЛИТЬ",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB8.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "АВТОСОРТ",
+  "box": [
+   4,
+   43,
+   85,
+   57
+  ],
+  "clear": [
+   [
+    4,
+    44,
+    85,
+    56
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    85
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB9.png": {
+  "mode": "panel",
+  "text": "НАЖМИ|СНОВА",
+  "box": [
+   1,
+   36,
+   66,
+   59
+  ],
+  "clear": [
+   [
+    1,
+    36,
+    68,
+    59,
+    "text",
+    [
+     [
+      190,
+      215,
+      235,
+      255,
+      110,
+      150
+     ],
+     [
+      40,
+      70,
+      150,
+      190,
+      90,
+      130
+     ]
+    ]
+   ]
+  ],
+  "fonts": [
+   309
+  ],
+  "fill": "#cef886",
+  "outline": "#000000",
+  "flat": true,
+  "gap": 0,
+  "shade": "#35a86b"
+ },
+ "ChestB10.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "МИНИ-ВИД",
+  "box": [
+   15,
+   46,
+   97,
+   63
+  ],
+  "clear": [
+   [
+    15,
+    47,
+    97,
+    62
+   ]
+  ],
+  "ref": [
+   [
+    15,
+    97
+   ]
+  ],
+  "limit": 190
+ },
+ "ChestB11.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "МИНИ-ВИД",
+  "box": [
+   15,
+   46,
+   97,
+   63
+  ],
+  "clear": [
+   [
+    15,
+    47,
+    97,
+    62
+   ]
+  ],
+  "ref": [
+   [
+    15,
+    97
+   ]
+  ],
+  "limit": 190
+ },
+ "UIbuttons2.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "ТАЛАНТЫ",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons3.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "КОДЕКС",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons4.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "КАРТА",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons5.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "МЕНЮ",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons6.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "АВТО",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons7.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "АВТО",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons8.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "ИГРОКИ",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons8b.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "ИГРОКИ",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons8c.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "ИГРОКИ",
+  "band": 40,
+  "native": true
+ },
+ "UIbuttons8z.png": {
+  "mode": "panel",
+  "text": "ИГРОКИ",
+  "box": [
+   3,
+   36,
+   58,
+   50
+  ],
+  "clear": [
+   [
+    3,
+    35,
+    58,
+    50,
+    "text",
+    [
+     [
+      110,
+      140,
+      130,
+      160,
+      135,
+      165
+     ],
+     [
+      65,
+      85,
+      80,
+      100,
+      87,
+      107
+     ],
+     [
+      120,
+      135,
+      120,
+      135,
+      120,
+      135
+     ]
+    ]
+   ]
+  ],
+  "dark_lum": 30,
+  "fonts": [
+   309
+  ],
+  "fill": "#7e9196",
+  "outline": "#000000",
+  "flat": true,
+  "shade": "#4b5a61"
+ },
+ "UIbuttonsA1.png": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image",
+  "text": "АТАКИ",
+  "band": 40,
+  "native": true
+ },
+ "Cselect0.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "halo_drop": 1,
+  "text": "ВЫБОР КЛАССА",
+  "box": [
+   3,
+   6,
+   104,
+   24
+  ],
+  "clear": [
+   [
+    3,
+    5,
+    104,
+    18,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 2,
+     "grow": 0
+    }
+   ],
+   [
+    3,
+    18,
+    104,
+    24,
+    "inpaint",
+    {
+     "method": "rows",
+     "grow": 0,
+     "ref": [
+      [
+       2,
+       3
+      ],
+      [
+       104,
+       105
+      ]
+     ]
+    }
+   ]
+  ],
+  "halo": "#a1a1a1",
+  "depth": 1
+ },
+ "Cselect1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "halo_drop": 1,
+  "text": "ВЫБОР КЛАССА",
+  "box": [
+   3,
+   6,
+   104,
+   24
+  ],
+  "clear": [
+   [
+    3,
+    5,
+    104,
+    18,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 2,
+     "grow": 0
+    }
+   ],
+   [
+    3,
+    18,
+    104,
+    24,
+    "inpaint",
+    {
+     "method": "rows",
+     "grow": 0,
+     "ref": [
+      [
+       2,
+       3
+      ],
+      [
+       104,
+       105
+      ]
+     ]
+    }
+   ]
+  ],
+  "halo": [
+   "#8ff085",
+   "#84e97e"
+  ],
+  "depth": 1
+ },
+ "Gbutton1.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Бонусы",
+  "box": [
+   2,
+   5,
+   55,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    54,
+    18
+   ]
+  ],
+  "drop": "#463223",
+  "dy": 1,
+  "letter_cols": [
+   "#463223"
+  ],
+  "edge_tl": {
+   "color": "#463223",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton2.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Позвать",
+  "box": [
+   2,
+   5,
+   50,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    49,
+    18
+   ]
+  ],
+  "drop": "#0d1e3e",
+  "dy": 1,
+  "letter_cols": [
+   "#0d1e3e"
+  ],
+  "edge_tl": {
+   "color": "#0d1e3e",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton3.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Выгнать",
+  "box": [
+   2,
+   5,
+   50,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    49,
+    18
+   ]
+  ],
+  "drop": "#3e0d0f",
+  "dy": 1,
+  "letter_cols": [
+   "#3e0d0f"
+  ],
+  "edge_tl": {
+   "color": "#3e0d0f",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton4.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Повысить",
+  "box": [
+   2,
+   5,
+   55,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    54,
+    18
+   ]
+  ],
+  "drop": "#0d313e",
+  "dy": 1,
+  "letter_cols": [
+   "#0d313e"
+  ],
+  "edge_tl": {
+   "color": "#0d313e",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton5.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Выйти",
+  "box": [
+   2,
+   5,
+   50,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    49,
+    18
+   ]
+  ],
+  "drop": "#3e0d0f",
+  "dy": 1,
+  "letter_cols": [
+   "#3e0d0f"
+  ],
+  "edge_tl": {
+   "color": "#3e0d0f",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton6.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Войти",
+  "box": [
+   2,
+   5,
+   50,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    49,
+    18
+   ]
+  ],
+  "drop": "#290d3e",
+  "dy": 1,
+  "letter_cols": [
+   "#290d3e"
+  ],
+  "edge_tl": {
+   "color": "#290d3e",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton7.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Создать",
+  "box": [
+   2,
+   5,
+   55,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    54,
+    18
+   ]
+  ],
+  "drop": "#463223",
+  "dy": 1,
+  "letter_cols": [
+   "#463223"
+  ],
+  "edge_tl": {
+   "color": "#463223",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton8.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Состав",
+  "box": [
+   2,
+   5,
+   55,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    54,
+    18
+   ],
+   [
+    30,
+    18,
+    46,
+    20
+   ]
+  ],
+  "drop": "#462b23",
+  "dy": 1,
+  "letter_cols": [
+   "#462b23"
+  ],
+  "edge_tl": {
+   "color": "#462b23",
+   "alpha": 0.15
+  }
+ },
+ "Gbutton9.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Понизить",
+  "box": [
+   2,
+   5,
+   55,
+   19
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    54,
+    18
+   ]
+  ],
+  "drop": "#3e0d0f",
+  "dy": 1,
+  "letter_cols": [
+   "#3e0d0f"
+  ],
+  "edge_tl": {
+   "color": "#3e0d0f",
+   "alpha": 0.15
+  }
+ },
+ "Fbutt1.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#ffffff",
+  "flat": true,
+  "text": "Дать|бонус",
+  "box": [
+   3,
+   5,
+   38,
+   32
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    40,
+    18
+   ],
+   [
+    2,
+    18,
+    43,
+    31
+   ]
+  ],
+  "drop": "#4d3200",
+  "align": "left",
+  "gap": 0,
+  "dy": 1,
+  "letter_cols": [
+   "#4d3200"
+  ],
+  "edge_tl": {
+   "color": "#4d3200",
+   "alpha": 0.15
+  }
+ },
+ "Fbutt2.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#ffffff",
+  "flat": true,
+  "text": "Убрать|друга",
+  "box": [
+   3,
+   5,
+   47,
+   32
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    51,
+    17
+   ],
+   [
+    2,
+    17,
+    49,
+    31
+   ]
+  ],
+  "drop": "#440d12",
+  "align": "left",
+  "gap": 0,
+  "dy": 1,
+  "letter_cols": [
+   "#440d12"
+  ],
+  "edge_tl": {
+   "color": "#440d12",
+   "alpha": 0.15
+  }
+ },
+ "Gupg.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Апгрейд|бонуса",
+  "box": [
+   3,
+   4,
+   64,
+   30
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    60,
+    17
+   ],
+   [
+    2,
+    17,
+    50,
+    30
+   ]
+  ],
+  "drop": "#463223",
+  "align": "left",
+  "gap": 0,
+  "dy": 1,
+  "letter_cols": [
+   "#463223"
+  ],
+  "edge_tl": {
+   "color": "#463223",
+   "alpha": 0.15
+  }
+ },
+ "GupgB.png": {
+  "mode": "panel",
+  "erase": "inpaint",
+  "fonts": [
+   109
+  ],
+  "spacing": 0,
+  "fill": "#f6f9ff",
+  "flat": true,
+  "text": "Хочу|этот бонус",
+  "box": [
+   3,
+   4,
+   67,
+   30
+  ],
+  "clear": [
+   [
+    2,
+    6,
+    48,
+    17
+   ],
+   [
+    2,
+    17,
+    64,
+    30
+   ]
+  ],
+  "drop": "#463223",
+  "align": "left",
+  "gap": 0,
+  "dy": 1,
+  "letter_cols": [
+   "#463223"
+  ],
+  "edge_tl": {
+   "color": "#463223",
+   "alpha": 0.15
+  }
+ },
+ "LegendTalentButton.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "АПГРЕЙД",
+  "box": [
+   5,
+   16,
+   64,
+   34
+  ],
+  "clear": [
+   [
+    8,
+    17,
+    59,
+    34,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 4,
+     "grow": 0
+    }
+   ]
+  ],
+  "halo": [
+   "#ffee89",
+   "#ffd789"
+  ],
+  "halo_drop": 1,
+  "spacing": -1,
+  "tight": true,
+  "depth": 1
+ },
+ "NewPlayer2.png": {
+  "mode": "panel",
+  "erase": "clear",
+  "outline": "#000000",
+  "fonts": [
+   309
+  ],
+  "text": "ПЕТ|АКЦИЯ",
+  "box": [
+   23,
+   3,
+   65,
+   35
+  ],
+  "gap": 1,
+  "spacing": -1,
+  "fills": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffff9f",
+   "#ffff9f",
+   "#ffff9f",
+   "#b6ee31"
+  ],
+  "orig_lines": 1,
+  "tight": true,
+  "clear": [
+   [
+    26,
+    3,
+    65,
+    35
+   ]
+  ]
+ },
+ "NewPlayer3.png": {
+  "mode": "panel",
+  "erase": "clear",
+  "outline": "auto",
+  "fonts": [
+   309,
+   75
+  ],
+  "text": "УСПЕЙ|КУПИТЬ",
+  "box": [
+   27,
+   4,
+   78,
+   34
+  ],
+  "gap": 1
+ },
+ "TutBuyZ.png": {
+  "mode": "panel",
+  "erase": "clear",
+  "outline": "auto",
+  "fonts": [
+   75,
+   309
+  ],
+  "text": "СЮДА",
+  "box": [
+   0,
+   0,
+   31,
+   10
+  ],
+  "spacing": -1
+ },
+ "UIAnvilCraftButton.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "КРАФТ",
+  "box": [
+   6,
+   10,
+   71,
+   28
+  ],
+  "clear": [
+   [
+    8,
+    10,
+    66,
+    21,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 2,
+     "grow": 0
+    }
+   ],
+   [
+    8,
+    21,
+    66,
+    28,
+    "inpaint",
+    {
+     "method": "rows",
+     "grow": 0,
+     "ref": [
+      [
+       6,
+       12
+      ],
+      [
+       62,
+       68
+      ]
+     ]
+    }
+   ]
+  ],
+  "halo": [
+   "#87eb80",
+   "#84e97e"
+  ],
+  "halo_drop": 1,
+  "depth": 1
+ },
+ "UIAnvilCraftButtonS.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "outline": "#000000",
+  "erase": "inpaint",
+  "text": "ЗАЖМИ ДЛЯ|УСКОРЕНИЯ",
+  "box": [
+   5,
+   5,
+   80,
+   32
+  ],
+  "clear": [
+   [
+    6,
+    5,
+    79,
+    32
+   ]
+  ],
+  "gap": 0,
+  "fills": [
+   "#fffef6",
+   "#fffeee",
+   "#fffee6",
+   "#fffede",
+   "#fffed6",
+   "#fffece",
+   "#fffec6",
+   "#fffebe"
+  ],
+  "letter_cols": [
+   "#fffef6",
+   "#fffeee",
+   "#fffee6",
+   "#fffede",
+   "#fffed6",
+   "#fffece",
+   "#fffec6",
+   "#fffebe",
+   "#fffef5",
+   "#fffeec",
+   "#fffee3",
+   "#fffeda",
+   "#fffed1",
+   "#fffec8",
+   "#fffebf",
+   "#fffeb6"
+  ],
+  "tol": 8,
+  "spacing": -1,
+  "method": "zones",
+  "flat": true,
+  "fill": "#fffef6",
+  "depth": 1,
+  "tight": true,
+  "ground_n": 2,
+  "grow": 0
+ },
+ "UIButtonUpgrade.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "АПГРЕЙД",
+  "spacing": -1,
+  "box": [
+   1,
+   17,
+   55,
+   34
+  ],
+  "clear": [
+   [
+    2,
+    17,
+    54,
+    34
+   ]
+  ],
+  "ref": [
+   [
+    2,
+    54
+   ]
+  ],
+  "limit": 250,
+  "halo": "#8aed82",
+  "halo_drop": 1,
+  "skip": [
+   "#8aed82"
+  ]
+ },
+ "UISkillUpgrade.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "АПГРЕЙД",
+  "spacing": -1,
+  "box": [
+   1,
+   17,
+   55,
+   34
+  ],
+  "clear": [
+   [
+    2,
+    17,
+    54,
+    34
+   ]
+  ],
+  "ref": [
+   [
+    2,
+    54
+   ]
+  ],
+  "limit": 250,
+  "halo": "#8aed82",
+  "halo_drop": 1,
+  "skip": [
+   "#8aed82"
+  ]
+ },
+ "UIafkclaim.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "ВЗЯТЬ",
+  "box": [
+   2,
+   6,
+   61,
+   24
+  ],
+  "clear": [
+   [
+    8,
+    6,
+    55,
+    22,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 3,
+     "grow": 0
+    }
+   ]
+  ],
+  "depth": 1
+ },
+ "UIafkdouble.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "ДВОЙНОЙ",
+  "box": [
+   3,
+   3,
+   65,
+   17
+  ],
+  "clear": [
+   [
+    3,
+    3,
+    65,
+    17
+   ]
+  ],
+  "spacing": -1,
+  "tight": true
+ },
+ "UIafkdoubleB.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "КУПИТЬ",
+  "box": [
+   3,
+   3,
+   65,
+   17
+  ],
+  "clear": [
+   [
+    3,
+    3,
+    65,
+    17
+   ]
+  ],
+  "spacing": -1,
+  "tight": true
+ },
+ "UIanvilProduce.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "СОЗДАТЬ",
+  "box": [
+   2,
+   12,
+   76,
+   30
+  ],
+  "clear": [
+   [
+    5,
+    12,
+    72,
+    24,
+    "inpaint",
+    {
+     "method": "zones",
+     "ground_n": 2,
+     "grow": 0
+    }
+   ],
+   [
+    4,
+    24,
+    73,
+    30,
+    "inpaint",
+    {
+     "method": "rows",
+     "grow": 0,
+     "ref": [
+      [
+       2,
+       6
+      ],
+      [
+       71,
+       75
+      ]
+     ]
+    }
+   ]
+  ],
+  "halo": [
+   "#8bed82",
+   "#85ea7f"
+  ],
+  "halo_drop": 1,
+  "spacing": -1,
+  "tight": true,
+  "depth": 1
+ },
+ "UIbuttonGame1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "МИНИ|ИГРА",
+  "box": [
+   4,
+   9,
+   42,
+   38
+  ],
+  "clear": [
+   [
+    5,
+    9,
+    47,
+    23
+   ],
+   [
+    5,
+    23,
+    45,
+    24
+   ],
+   [
+    5,
+    24,
+    41,
+    39
+   ]
+  ],
+  "gap": 0,
+  "align": "left",
+  "dx": 1
+ },
+ "VaultBut.png": {
+  "mode": "panel",
+  "erase": "clear",
+  "outline": "auto",
+  "fonts": [
+   309,
+   75
+  ],
+  "text": "АПГРЕЙД",
+  "box": [
+   0,
+   31,
+   57,
+   43
+  ]
+ },
+ "menubut1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "СМЕНА СЕРВЕРА",
+  "box": [
+   4,
+   7,
+   105,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    105,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    105
+   ]
+  ],
+  "limit": 190
+ },
+ "menubut2.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "СМЕНА ИГРОКА",
+  "box": [
+   4,
+   7,
+   100,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    100,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    100
+   ]
+  ],
+  "limit": 190
+ },
+ "menubut3.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "АФК ИНФО",
+  "box": [
+   18,
+   7,
+   94,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    94,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    94
+   ]
+  ],
+  "limit": 190
+ },
+ "menubut4.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "МАГАЗИН",
+  "box": [
+   28,
+   6,
+   103,
+   22
+  ],
+  "clear": [
+   [
+    28,
+    6,
+    103,
+    22
+   ]
+  ],
+  "halo": "#b0fdff"
+ },
+ "menubut5.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "НАСТРОЙКИ",
+  "box": [
+   4,
+   7,
+   102,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    102,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    102
+   ]
+  ],
+  "limit": 190
+ },
+ "menubut6.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "ОБНОВЛЕНИЯ",
+  "box": [
+   4,
+   7,
+   104,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    104,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    104
+   ]
+  ],
+  "limit": 190
+ },
+ "menubut7.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "outline": "#000000",
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "ОБНОВЛЕНИЯ",
+  "box": [
+   4,
+   7,
+   111,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    7,
+    111,
+    22
+   ]
+  ],
+  "ref": [
+   [
+    4,
+    111
+   ]
+  ],
+  "limit": 230,
+  "fills": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffadaa",
+   "#ffc1bf",
+   "#ffd6d4",
+   "#ffeae9",
+   "#ffeae9"
+  ],
+  "halo": [
+   "#ff8bb0",
+   "#ff6e89"
+  ],
+  "skip": [
+   "#ff8bb0",
+   "#ff7d9e",
+   "#ff6e89",
+   "#ffadaa",
+   "#ffc1bf",
+   "#ffd6d4",
+   "#ffeae9"
+  ]
+ },
+ "menubutE.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "outline": "#000000",
+  "erase": "stripes",
+  "lo": 20,
+  "text": "ХЭЛЛОУИН",
+  "box": [
+   4,
+   8,
+   126,
+   22
+  ],
+  "clear": [
+   [
+    4,
+    9,
+    125,
+    21
+   ]
+  ],
+  "letter_cols": [
+   "#ffb67c",
+   "#ffc893",
+   "#ffd9ab",
+   "#ffeac2"
+  ],
+  "fills": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffb67c",
+   "#ffc893",
+   "#ffd9ab",
+   "#ffeac2"
+  ],
+  "period": 12,
+  "template_rows": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "letter_rows": [
+   15,
+   20
+  ]
+ },
+ "queb1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "БРОСИТЬ|КВЕСТ",
+  "box": [
+   2,
+   3,
+   68,
+   33
+  ],
+  "clear": [
+   [
+    4,
+    5,
+    66,
+    32
+   ]
+  ],
+  "gap": 0,
+  "method": "zones",
+  "spacing": -1,
+  "tight": true,
+  "depth": 1,
+  "ground_n": 8,
+  "grow": 0
+ },
+ "queb2.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "inpaint",
+  "text": "ВНЕСТИ|В ЛИСТ",
+  "box": [
+   2,
+   3,
+   68,
+   33
+  ],
+  "clear": [
+   [
+    4,
+    5,
+    66,
+    32
+   ]
+  ],
+  "gap": 0,
+  "spacing": 0,
+  "tight": true,
+  "method": "zones",
+  "depth": 1,
+  "ground_n": 8,
+  "grow": 0
+ },
+ "UItalAz1.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "shade": "auto",
+  "erase": "interp",
+  "limit": 180,
+  "lo": 85,
+  "gap": 1,
+  "text": "ВЫБОР|АТАК",
+  "box": [
+   2,
+   21,
+   58,
+   46
+  ],
+  "clear": [
+   [
+    2,
+    21,
+    58,
+    49
+   ]
+  ]
+ },
+ "UItalAz2.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "shade": "auto",
+  "erase": "interp",
+  "limit": 180,
+  "lo": 30,
+  "gap": 1,
+  "text": "ВЫБОР|АТАК",
+  "box": [
+   2,
+   21,
+   58,
+   46
+  ],
+  "clear": [
+   [
+    2,
+    21,
+    58,
+    49
+   ]
+  ]
+ },
+ "TalentFlag.png": {
+  "mode": "panel",
+  "fonts": [
+   309
+  ],
+  "native": true,
+  "erase": "rowmode",
+  "lo": 10,
+  "text": "СТАТЫ|ИГРОКА",
+  "box": [
+   3,
+   13,
+   55,
+   41
+  ],
+  "clear": [
+   [
+    3,
+    13,
+    55,
+    41
+   ]
+  ],
+  "ref": [
+   [
+    3,
+    55
+   ]
+  ],
+  "limit": 190,
+  "gap": 0
+ },
+ "UIabot1.png": {
+  "mode": "panel",
+  "parts": [
+   {
+    "mode": "panel",
+    "fonts": [
+     309
+    ],
+    "native": true,
+    "erase": "inpaint",
+    "text": "КУПИ|ОЧКИ",
+    "box": [
+     53,
+     20,
+     98,
+     52
+    ],
+    "clear": [
+     [
+      53,
+      20,
+      98,
+      35,
+      "inpaint"
+     ],
+     [
+      44,
+      35,
+      112,
+      48,
+      "inpaint",
+      {
+       "method": "zones",
+       "ground_n": 2,
+       "grow": 0
+      }
+     ],
+     [
+      44,
+      48,
+      112,
+      51,
+      "inpaint",
+      {
+       "method": "rows",
+       "grow": 0,
+       "ref": [
+        [
+         37,
+         43
+        ],
+        [
+         106,
+         113
+        ]
+       ]
+      }
+     ]
+    ],
+    "gap": 0,
+    "halo": "#656565",
+    "halo_drop": 1
+   },
+   {
+    "mode": "panel",
+    "fonts": [
+     309
+    ],
+    "native": true,
+    "erase": "inpaint",
+    "text": "ТРАТЬ|ОЧКИ",
+    "box": [
+     172,
+     20,
+     221,
+     52
+    ],
+    "clear": [
+     [
+      171,
+      20,
+      221,
+      35,
+      "inpaint"
+     ],
+     [
+      162,
+      35,
+      228,
+      48,
+      "inpaint",
+      {
+       "method": "zones",
+       "ground_n": 2,
+       "grow": 0
+      }
+     ],
+     [
+      162,
+      48,
+      228,
+      51,
+      "inpaint",
+      {
+       "method": "rows",
+       "grow": 0,
+       "ref": [
+        [
+         155,
+         161
+        ],
+        [
+         224,
+         231
+        ]
+       ]
+      }
+     ]
+    ],
+    "gap": 0,
+    "halo": "#656565",
+    "halo_drop": 1,
+    "spacing": -1,
+    "tight": true
+   }
+  ]
+ }
+}

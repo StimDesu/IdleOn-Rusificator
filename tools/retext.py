@@ -223,10 +223,32 @@ def regrade(t, fills, outline):
     return t
 
 
-def add_shadow(t, fill, shade):
-    """bottom row of every letter stroke in the shadow colour"""
+def add_shadow(t, fill, shade, bottom=False):
+    """bottom row of every letter stroke in the shadow colour; bottom=True: only the lowest
+    row of every letter (the game's captions: cyan under the letter, not under its bars)"""
     px = t.load()
     f = tuple(fill[:3])
+    if bottom:
+        on = {(x, y) for x in range(t.width) for y in range(t.height) if px[x, y][3] and px[x, y][:3] == f}
+        seen = set()
+        for start in on:
+            if start in seen:
+                continue
+            comp, stack = [], [start]   # one letter body (4-connected fill pixels)
+            seen.add(start)
+            while stack:
+                q = stack.pop()
+                comp.append(q)
+                for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (q[0] + d[0], q[1] + d[1])
+                    if n in on and n not in seen:
+                        seen.add(n)
+                        stack.append(n)
+            low = max(y for _, y in comp)
+            for x, y in comp:
+                if y == low:
+                    px[x, y] = tuple(shade[:3]) + (px[x, y][3],)
+        return t
     for y in range(t.height - 1):
         for x in range(t.width):
             if px[x, y][3] and px[x, y][:3] == f and px[x, y + 1][:3] != f:
@@ -781,6 +803,305 @@ def build_button(name, sp, src, img, out_dir, save=True):
         img.save(os.path.join(out_dir, name))
 
 
+def stripe_fill(img, src, rect, p):
+    """ground of two colours in stripes repeating every p['period'] pixels (the event button).
+    Templates (which x of the period carry the row's first colour) come from the clean rows
+    p['template_rows']; every row of rect is repainted whole: its two colours are the commonest
+    visible non-lettering colours of the row, its template the one that matches them best."""
+    x0, y0, x1, y1 = rect
+    per = p.get('period', 12)
+    px, out = src.load(), img.load()
+    temps = set()
+    for y in p['template_rows']:
+        c = Counter(px[x, y][:3] for x in range(x0, x1))
+        if len(c) < 2:
+            continue
+        first = c.most_common(1)[0][0]
+        for t in (tuple(px[x0 + k, y][:3] == first for k in range(per)),):
+            temps.add(t)
+            temps.add(tuple(not v for v in t))
+    let_rows = p.get('letter_rows', [y0, y1])
+    lets = {hexcol(c)[:3] for c in p.get('letter_cols', [])}
+    for y in range(y0, y1):
+        def letter(c):
+            return min(c) > 235 or max(c) < 40 or (let_rows[0] <= y < let_rows[1] and c in lets)
+        vis = [(x, px[x, y][:3]) for x in range(x0, x1) if not letter(px[x, y][:3])]
+        cnt = Counter(c for _, c in vis).most_common(2)
+        if not cnt:
+            continue
+        if len(cnt) == 1:
+            for x in range(x0, x1):
+                out[x, y] = cnt[0][0] + (255,)
+            continue
+        c1, c2 = cnt[0][0], cnt[1][0]
+        best = None
+        for t in temps:
+            for a_, b_ in ((c1, c2), (c2, c1)):
+                score = sum((a_ if t[(x - x0) % per] else b_) == c for x, c in vis)
+                if best is None or score > best[0]:
+                    best = (score, t, a_, b_)
+        _, t, a_, b_ = best
+        for x in range(x0, x1):
+            out[x, y] = (a_ if t[(x - x0) % per] else b_) + (255,)
+
+
+def caption_mask(src, rect, p):
+    """pixels of the original caption inside rect: everything that is not its row's ground.
+    The row's ground is the commonest colour of the row among pixels that are not lettering
+    (white-ish, black, the cyan shade, p['letter_cols'] within p['tol'] of them); a pixel within
+    p['gtol'] of it (or of p['ground_cols']) is ground. The mask grows by p['grow'] pixels."""
+    import numpy as np
+    x0, y0, x1, y1 = rect
+    a = np.array(src.convert('RGBA')).astype(int)
+    letters = [hexcol(c)[:3] for c in p.get('letter_cols', [])]
+    gcols = [hexcol(c)[:3] for c in p.get('ground_cols', [])]
+    tol, gtol = p.get('tol', 30), p.get('gtol', 10)
+    mask = np.zeros(a.shape[:2], bool)
+    def is_letter(c):
+        r, g, b = c
+        if min(c) > 225 or max(c) < 30 or (r, g, b) == (132, 231, 234):
+            return True
+        return any(abs(r - k[0]) + abs(g - k[1]) + abs(b - k[2]) <= tol for k in letters)
+    spans = p.get('ref') or [[x0, x1]]
+    for y in range(y0, y1):
+        row = [tuple(a[y, x, :3]) for x in range(x0, x1)]
+        cnt = Counter(c for c in (tuple(a[y, x, :3]) for s_, e_ in spans for x in range(s_, e_)) if not is_letter(c))
+        grounds = [c for c, n in cnt.most_common(p.get('ground_n', 1))] + gcols
+        for i, c in enumerate(row):
+            if not any(abs(c[0] - g[0]) + abs(c[1] - g[1]) + abs(c[2] - g[2]) <= gtol for g in grounds):
+                mask[y, x0 + i] = True
+    for _ in range(p.get('grow', 1)):
+        m = mask.copy()
+        m[1:, :] |= mask[:-1, :]; m[:-1, :] |= mask[1:, :]
+        m[:, 1:] |= mask[:, :-1]; m[:, :-1] |= mask[:, 1:]
+        mask = m
+    keep = np.zeros_like(mask)
+    keep[y0:y1, x0:x1] = True
+    return mask & keep
+
+
+def inpaint_ground(img, src, rect, p):
+    """masked caption pixels get the smooth continuation of the ground around them (Laplace fill:
+    every masked pixel the mean of its 4 neighbours, the visible ground fixed), then each pixel is
+    snapped to the nearest colour of the visible ground of its row (pixel art keeps its palette)"""
+    import numpy as np
+    mask = caption_mask(src, rect, p)
+    a = np.array(img.convert('RGBA')).astype(float)
+    if p.get('show_mask'):
+        a[mask] = (255, 0, 255, 255)
+        img.paste(Image.fromarray(a.astype('uint8'), 'RGBA'))
+        return
+    ys, xs = np.nonzero(mask)
+    if not len(ys):
+        return
+    rgb = a[..., :3]
+    if p.get('method') == 'zones':
+        # ground of flat zones (a light rounded area over a darker one). Rows top to bottom; each
+        # masked run takes its neighbours' colour when both sides agree; when the left and the right
+        # differ, the border goes where it lies in the row above (already rebuilt), the run's two
+        # parts taking the left / right colour
+        x0, y0, x1, y1 = rect
+        src_rgb = np.array(src.convert('RGB')).astype(float)
+        def close(c, k):
+            return abs(c - k).sum()
+        for y in range(y0, y1):
+            row = mask[y]
+            x = x0
+            while x < x1:
+                if not row[x]:
+                    x += 1
+                    continue
+                s_ = x
+                while x < x1 and row[x]:
+                    x += 1
+                e_ = x   # masked run s_..e_-1
+                L = rgb[y, s_ - 1].copy() if s_ - 1 >= x0 else None
+                R = rgb[y, e_].copy() if e_ < x1 else None
+                if L is None and R is None:
+                    continue
+                if L is None or R is None or close(L, R) < 1:
+                    rgb[y, s_:e_] = L if R is None else R if L is None else L
+                    continue
+                if close(L, R) <= p.get('lerp_max', 40):   # a gentle gradient along the row
+                    for k in range(s_, e_):
+                        t = (k - s_ + 1) / (e_ - s_ + 1)
+                        rgb[y, k] = (L * (1 - t) + R * t).round()
+                    continue
+                cut = None
+                # the nearest row (up to 8 away) where the border between the two colours is
+                # visible inside this run's columns gives the border here
+                for dist in range(1, 9):
+                    for yy in (y - dist, y + dist):
+                        if not (y0 <= yy < y1) or cut is not None:
+                            continue
+                        if s_ - 1 < 0 or e_ >= mask.shape[1] or mask[yy, s_ - 1] or mask[yy, e_]:
+                            continue
+                        Ly, Ry = src_rgb[yy, s_ - 1], src_rgb[yy, e_]   # that row's own two sides
+                        if close(Ly, Ry) < 1 or not (close(Ly, L) < close(Ly, R) and close(Ry, R) < close(Ry, L)):
+                            continue   # that row has no border between the same two zones
+                        lx = [k for k in range(s_, e_) if not mask[yy, k] and close(src_rgb[yy, k], Ly) < close(src_rgb[yy, k], Ry)]
+                        rx = [k for k in range(s_, e_) if not mask[yy, k] and close(src_rgb[yy, k], Ry) < close(src_rgb[yy, k], Ly)]
+                        if lx and rx and max(lx) < min(rx):
+                            cut = max(lx) + 1
+                    if cut is not None:
+                        break
+                if cut is not None:
+                    rgb[y, s_:cut] = L
+                    rgb[y, cut:e_] = R
+                    continue
+                cut = (s_ + e_) // 2
+                if y > y0:
+                    above = [close(rgb[y - 1, k], L) <= close(rgb[y - 1, k], R) for k in range(s_, e_)]
+                    if above and not all(above) and any(above):
+                        cut = s_ + next(i for i, v in enumerate(above) if not v)
+                    elif above and all(above):
+                        cut = e_
+                    elif above:
+                        cut = s_
+                rgb[y, s_:cut] = L
+                rgb[y, cut:e_] = R
+        a[..., :3] = rgb
+        img.paste(Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA'))
+        return
+    if p.get('method') == 'nearest':
+        # ground made of zones (a light rounded area over a darker one): every masked pixel takes
+        # the nearest visible ground pixel of its own row inside the rect; a row with none takes
+        # the result of the nearest such row above/below
+        x0, y0, x1, y1 = rect
+        done = {}
+        for y in range(y0, y1):
+            vis = [x for x in range(x0, x1) if not mask[y, x] and a[y, x, 3] > 200]
+            if vis:
+                done[y] = True
+                for x in np.nonzero(mask[y])[0]:
+                    if x0 <= x < x1:
+                        j = min(vis, key=lambda v: (abs(v - x), v))
+                        rgb[y, x] = rgb[y, j]
+        for y in range(y0, y1):
+            if y in done or not mask[y].any():
+                continue
+            src_y = min(done, key=lambda k: abs(k - y)) if done else None
+            if src_y is not None:
+                rgb[y][mask[y]] = rgb[src_y][mask[y]]
+        a[..., :3] = rgb
+        img.paste(Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA'))
+        return
+    if p.get('method') == 'lerp':
+        # ground shaded across too: each row goes from the colour of its left clean span to that
+        # of its right one (p['ref'] = [[left span], [right span]]), snapped to the row's own colours
+        x0, y0, x1, y1 = rect
+        (la, lb), (ra, rb) = p['ref']
+        for y in set(ys.tolist()):
+            L = Counter(tuple(rgb[y, x]) for x in range(la, lb)).most_common(1)[0][0]
+            R = Counter(tuple(rgb[y, x]) for x in range(ra, rb)).most_common(1)[0][0]
+            vis = [tuple(rgb[y, x]) for x in range(x0, x1) if not mask[y, x]] + [L, R]
+            pal = np.unique(np.array(vis), axis=0)
+            for x in np.nonzero(mask[y])[0]:
+                t = (x - (la + lb) / 2) / max(1, (ra + rb) / 2 - (la + lb) / 2)
+                t = min(1, max(0, t))
+                c = np.array(L) * (1 - t) + np.array(R) * t
+                rgb[y, x] = pal[np.abs(pal - c).sum(1).argmin()] if p.get('snap', True) else c
+        a[..., :3] = rgb
+        img.paste(Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA'))
+        return
+    if p.get('method', 'rows') == 'rows':
+        # each row's ground = its commonest visible colour inside the ref spans (default: the rect);
+        # rows with nothing visible take the blend of the nearest rows above and below
+        x0, y0, x1, y1 = rect
+        spans = p.get('ref') or [[x0, x1]]
+        ground = {}
+        for y in range(y0, y1):
+            c = Counter(tuple(rgb[y, x]) for a_, b_ in spans for x in range(a_, b_)
+                        if not mask[y, x] and a[y, x, 3] > 200)
+            if c:
+                ground[y] = np.array(c.most_common(1)[0][0])
+        if not ground:
+            return
+        known = sorted(ground)
+        for y in set(ys.tolist()):
+            if y in ground:
+                g = ground[y]
+            else:
+                lo_ = max([k for k in known if k < y], default=None)
+                hi_ = min([k for k in known if k > y], default=None)
+                if lo_ is None or hi_ is None:
+                    g = ground[lo_ if hi_ is None else hi_]
+                else:
+                    t = (y - lo_) / (hi_ - lo_)
+                    g = ground[lo_] * (1 - t) + ground[hi_] * t
+            rgb[y][mask[y]] = g
+        a[..., :3] = rgb
+        img.paste(Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA'))
+        return
+    # start from the row means of the visible ground
+    x0, y0, x1, y1 = rect
+    inr = np.zeros(mask.shape[1], bool)
+    inr[x0:x1] = True
+    for y in set(ys.tolist()):
+        vis = rgb[y][~mask[y] & (a[y, :, 3] > 200) & inr]
+        if len(vis):
+            rgb[y][mask[y]] = vis.mean(0)
+    for _ in range(p.get('iters', 400)):
+        up = np.roll(rgb, 1, 0); dn = np.roll(rgb, -1, 0); lf = np.roll(rgb, 1, 1); rt = np.roll(rgb, -1, 1)
+        w = p.get('hweight', 1.0)   # >1: rows matter more (horizontal gradients are rare)
+        avg = (w * (lf + rt) + up + dn) / (2 * w + 2)
+        rgb[mask] = avg[mask]
+    if p.get('snap', True):
+        pal = {}
+        for y in set(ys.tolist()):
+            vis = rgb[y][~mask[y] & (a[y, :, 3] > 200) & inr]
+            pal[y] = np.unique(vis.round(), axis=0) if len(vis) else None
+        for y, x in zip(ys, xs):
+            P = pal.get(y)
+            if P is not None and len(P):
+                rgb[y, x] = P[np.abs(P - rgb[y, x]).sum(1).argmin()]
+    a[..., :3] = rgb
+    img.paste(Image.fromarray(a.round().clip(0, 255).astype('uint8'), 'RGBA'))
+
+
+def nearest_fill(img, rect, cols, lo=20, tol=0):
+    """pixels of rect in one of the lettering colours `cols` (or darker than lo, the outline)
+    take the colour of the nearest other pixel of the same row inside rect"""
+    x0, y0, x1, y1 = rect
+    px = img.load()
+    cs = {tuple(c[:3]) for c in cols}
+    for y in range(y0, y1):
+        row = [px[x, y] for x in range(x0, x1)]
+        bad = [c[:3] in cs or lum(c) < lo or min(c[:3]) > 235 or (c[:3] == (132, 231, 234))
+               or (tol and any(sum(abs(c[i] - k[i]) for i in range(3)) <= tol for k in cs)) for c in row]
+        good = [i for i, b in enumerate(bad) if not b]
+        if not good:
+            continue
+        for i, b in enumerate(bad):
+            if b:
+                j = min(good, key=lambda g: (abs(g - i), g))
+                px[x0 + i, y] = row[j]
+
+
+def row_mode_fill(img, rect, ref=None, limit=235, lo=40, skip=()):
+    """repaint rect row by row with the ground colour of that row, taken from clean columns:
+    ref = [[xa, xb], ...] spans of the same rows with no lettering (default: 3 columns left
+    and right of rect); lettering colours (very light, very dark) are skipped there.
+    Rows with no clean sample take the nearest sampled row's colour."""
+    x0, y0, x1, y1 = rect
+    px = img.load()
+    ref = ref or [[max(0, x0 - 3), x0], [x1, min(img.width, x1 + 3)]]
+    modes = {}
+    for y in range(y0, y1):
+        c = Counter(px[x, y] for a, b in ref for x in range(a, b)
+                    if px[x, y][3] > 200 and lo <= lum(px[x, y]) <= limit
+                    and px[x, y][:3] not in ((255, 255, 255), (0, 0, 0), (132, 231, 234))
+                    and not any(sum(abs(px[x, y][i] - k[i]) for i in range(3)) <= 40 for k in skip))
+        if c:
+            modes[y] = c.most_common(1)[0][0]
+    if not modes:
+        return
+    for y in range(y0, y1):
+        m = modes.get(y) or modes[min(modes, key=lambda r: abs(r - y))]
+        for x in range(x0, x1):
+            px[x, y] = m
+
+
 def flat_fill(img, rect, limit=110, lo=12):
     """paint a rectangle of a flat panel with each row's own panel colour; rows the lettering
     covers more than half of take the colour of the nearest clean row"""
@@ -839,6 +1160,8 @@ def drop_outline(t):
     if not cols:
         return t
     lo = min(lum(c) for c in cols)
+    if max(lum(c) for c in cols) - lo < 60:   # a font without outline: nothing to take off
+        return t
     for y in range(t.height):
         for x in range(t.width):
             if px[x, y][3] and lum(px[x, y]) < lo + 40:
@@ -989,11 +1312,22 @@ def build_panel(name, sp, src, img, out_dir):
                 for yy in range(r[1], r[3]):
                     for xx in range(r[0] + 1, r[2]):
                         px[xx, yy] = px[r[0], yy]
+            elif mode == 'stripes':   # regular striped ground: rebuilt from the stripe templates of clean rows
+                stripe_fill(img, src, r, p)
+            elif mode == 'inpaint':   # rebuild the ground under the caption from the visible ground
+                inpaint_ground(img, src, r, dict(p, **r5[5]) if len(r5) > 5 and isinstance(r5[5], dict) else p)
+            elif mode == 'nearest':   # textured ground: lettering pixels take the nearest ground pixel of their row
+                nearest_fill(img, r, [hexcol(c) for c in p.get('letter_cols', [])], p.get('lo', 20), p.get('tol', 0))
+            elif mode == 'rowmode':   # each row: the commonest ground colour of clean columns (p['ref'])
+                row_mode_fill(img, r, p.get('ref'), p.get('limit', 235), p.get('lo', 40),
+                              [hexcol(c) for c in p.get('skip', [])])
             elif mode == 'text':   # sprites over the text: only its own pixels go
                 text_fill(img, r, p.get('limit', 110), p.get('anysat', False), p.get('dark_lum', 60),
                           r5[5] if len(r5) > 5 else None, p.get('dark_r', 1))
             else:
                 flat_fill(img, r, p.get('limit', 110), p.get('lo', 12))
+    if os.environ.get('RETEXT_BGONLY'):   # check the cleaned ground alone
+        return img.save(os.path.join(out_dir, name))
     for p in parts:
         if 'runs' in p:
             draw_runs(img, clean, p)
@@ -1033,17 +1367,46 @@ def build_panel(name, sp, src, img, out_dir):
                 else hexcol(p.get('outline', '#000000')))
         out = []
         for t in rendered:
-            if p.get('native'):   # the font's own colours (decorated caption fonts)
+            if p.get('native'):   # the font's own colours (decorated caption fonts, the white
+                if p.get('depth'):   # the black bottom of the outline one row deeper (3D button letters)
+                    t = add_depth(t, p['depth'])
+                if p.get('halo'):    # button lettering of font 309: white, cyan bottom row, black)
+                    h = p['halo']
+                    t = add_halo(t, [hexcol(c) for c in h] if isinstance(h, list) else hexcol(h), p.get('halo_drop', 0))
                 out.append(t)
                 continue
             if p.get('flat'):   # one fill colour, one outline colour, no shading
-                if p.get('solid'):   # outline-less font: the whole glyph is the fill, outline around
+                if p.get('drop'):   # plain letters with a drop shadow right and down (guild buttons)
+                    t = drop_outline(recolor(t, (255, 255, 255, 255), (0, 0, 0, 255)))
+                    bb = t.getbbox()
+                    t = tint_all(t.crop(bb) if bb else t, fills[0])
+                    t = add_drop(t, drop_color(src, p['box']) if p['drop'] == 'auto' else hexcol(p['drop']))
+                    if p.get('halo'):
+                        h = p['halo']
+                        t = add_halo(t, [hexcol(c) for c in h] if isinstance(h, list) else hexcol(h), p.get('halo_drop', 0))
+                elif p.get('body_lum'):   # only the light body of the glyph (fonts shaded inside, no outline)
+                    tp = t.load()
+                    for i in range(t.width):
+                        for j in range(t.height):
+                            if tp[i, j][3] and lum(tp[i, j]) < p['body_lum']:
+                                tp[i, j] = (0, 0, 0, 0)
+                    bb = t.getbbox()
+                    t = add_ring(tint_all(t.crop(bb) if bb else t, fills[0]), [outl or (0, 0, 0, 255)])
+                elif p.get('solid'):   # outline-less font: the whole glyph is the fill, outline around
                     t = add_ring(tint_all(t, fills[0]), [outl or (0, 0, 0, 255)])
                 elif p.get('bodies'):   # the font's own shadow goes, a thin even outline instead
                     t = drop_outline(recolor(t, (255, 255, 255, 255), (0, 0, 0, 255)))
                     t = add_ring(tint_all(t, fills[0]), [outl or (0, 0, 0, 255)])
                 else:
                     t = two_tone(t, fills[0], outl or (0, 0, 0, 255))
+                if p.get('shade'):   # light shade on the bottom row of every stroke (button captions)
+                    sh = shadow_color(src, p['box']) if p['shade'] == 'auto' else hexcol(p['shade'])
+                    if sh:
+                        t = add_shadow(t, fills[0], sh, bottom=p.get('shade_bottom', True))
+                if p.get('fills') and len(fills) > 1:   # cream top -> bottom inside the letters
+                    t = regrade(t, fills, outl or (0, 0, 0, 255))
+                if p.get('depth'):
+                    t = add_depth(t, p['depth'])
                 for c in p.get('rings', []):   # whole rings one after another (outline, then glow)
                     t = add_ring(t, [hexcol(c)])
                 out.append(add_ring(t, [hexcol(c) for c in p['ring']]) if p.get('ring') else t)
@@ -1053,8 +1416,12 @@ def build_panel(name, sp, src, img, out_dir):
                 t = drop_outline(t)
                 bb = t.getbbox()
                 t = t.crop(bb) if bb else t
-            out.append(regrade(t, fills, outl or (0, 0, 0, 255)) if len(fills) > 1 else
-                       recolor(t, fills[0], outl or fills[0]) if outl else tint_all(t, fills[0]))
+            t = (regrade(t, fills, outl or (0, 0, 0, 255)) if len(fills) > 1 else
+                 recolor(t, fills[0], outl or fills[0]) if outl else tint_all(t, fills[0]))
+            if p.get('halo'):
+                h = p['halo']
+                t = add_halo(t, [hexcol(c) for c in h] if isinstance(h, list) else hexcol(h), p.get('halo_drop', 0))
+            out.append(t)
         gap = p.get('gap', 2)
         th = sum(t.height for t in out) + gap * (len(out) - 1)
         y = int(round((y0 + y1) / 2 - th / 2)) + p.get('dy', 0)
@@ -1065,6 +1432,21 @@ def build_panel(name, sp, src, img, out_dir):
                 x = x1 - t.width + p.get('dx', 0)
             else:
                 x = (x0 + x1 - t.width) // 2 + p.get('dx', 0)
+            if p.get('edge_tl'):   # the ground just above / left of the letters a shade darker
+                e = p['edge_tl']   # {"color": "#rrggbb", "alpha": 0.15}
+                ec, ea = hexcol(e['color']), e.get('alpha', 0.15)
+                tp, ip = t.load(), img.load()
+                on = {(i, j) for i in range(t.width) for j in range(t.height) if tp[i, j][3]}
+                done = set()
+                for i, j in on:
+                    for di, dj in ((-1, 0), (0, -1), (-1, -1)):
+                        q = (i + di, j + dj)
+                        X, Y = max(0, x) + q[0], max(0, y) + q[1]
+                        if q in on or (X, Y) in done or not (0 <= X < img.width and 0 <= Y < img.height):
+                            continue
+                        done.add((X, Y))
+                        c = ip[X, Y]
+                        ip[X, Y] = tuple(round(c[k] * (1 - ea) + ec[k] * ea) for k in range(3)) + (c[3],)
             img.alpha_composite(t, (max(0, x), max(0, y)))
             if p.get('uline'):   # underlined link-like words ("world 3")
                 bb = t.getbbox()
@@ -1084,6 +1466,70 @@ def build_panel(name, sp, src, img, out_dir):
     img.save(os.path.join(out_dir, name))
 
 
+def add_depth(t, n=1):
+    """every column of the lettering gets n more black pixels under its lowest pixel"""
+    out = Image.new('RGBA', (t.width, t.height + n), (0, 0, 0, 0))
+    out.alpha_composite(t, (0, 0))
+    px, q = t.load(), out.load()
+    for x in range(t.width):
+        for y in range(t.height):
+            if px[x, y][3] and (y + 1 >= t.height or not px[x, y + 1][3]):
+                for k in range(1, n + 1):
+                    if not q[x, y + k][3]:
+                        q[x, y + k] = (0, 0, 0, 255)
+    return out
+
+
+def add_halo(t, col, drop=0):
+    """one more ring around the lettering (outline included) in the ground's light colour,
+    thicker by `drop` rows at the bottom (button captions: the ring hangs under the letters)"""
+    px = t.load()
+    on = {(x, y) for x in range(t.width) for y in range(t.height) if px[x, y][3]}
+    out = Image.new('RGBA', (t.width + 2, t.height + 2 + drop), (0, 0, 0, 0))
+    q = out.load()
+    ring = set()
+    for x, y in on:
+        for dx in (-1, 0, 1):
+            for dy in range(-1, 2 + drop):
+                ring.add((x + dx + 1, y + dy + 1))
+    H = out.height
+    for x, y in ring:
+        if 0 <= x < out.width and 0 <= y < H:
+            c = col
+            if isinstance(col, list):   # top -> bottom gradient (the ground's light band goes on)
+                k = y / max(1, H - 1)
+                c = tuple(round(col[0][i] + (col[-1][i] - col[0][i]) * k) for i in range(3))
+            q[x, y] = tuple(c[:3]) + (255,)
+    out.alpha_composite(t, (1, 1))
+    return out
+
+
+def drop_color(img, box):
+    """the colour just right and below the light lettering of the original (its drop shadow)"""
+    x0, y0, x1, y1 = box
+    px = img.load()
+    cols = Counter()
+    for y in range(y0, min(y1, img.height - 1)):
+        for x in range(x0, min(x1, img.width - 1)):
+            c, d = px[x, y], px[x + 1, y + 1]
+            if c[3] > 200 and min(c[:3]) > 200 and d[3] > 200 and lum(d) < 150:
+                cols[d] += 1
+    return cols.most_common(1)[0][0] if cols else (0, 0, 0, 255)
+
+
+def add_drop(t, col):
+    out = Image.new('RGBA', (t.width + 1, t.height + 1), (0, 0, 0, 0))
+    q, px = out.load(), t.load()
+    on = {(x, y) for x in range(t.width) for y in range(t.height) if px[x, y][3]}
+    for x, y in on:
+        for d in ((1, 0), (0, 1), (1, 1)):
+            if (x + d[0], y + d[1]) not in on:
+                q[x + d[0], y + d[1]] = tuple(col[:3]) + (255,)
+    for x, y in on:
+        q[x, y] = px[x, y]
+    return out
+
+
 def tint_all(t, fill):
     px = t.load()
     for y in range(t.height):
@@ -1099,9 +1545,11 @@ FONT_CACHE = {}
 
 
 def build_one(name, sp, out_dir):
+    # "Name.png#2": a second pass over the already redrawn picture (more captions on it)
+    name, second = name.split('#')[0], '#' in name
     LIGHT[0] = sp.get('light')
     SOFT[0] = sp.get('white') == 'soft'
-    src = Image.open(os.path.join(GAME, 'data', name)).convert('RGBA')
+    src = Image.open(os.path.join(out_dir if second else os.path.join(GAME, 'data'), name)).convert('RGBA')
     img = src.copy()
     if sp.get('mode') == 'button':
         if 'parts' not in sp:
@@ -1161,9 +1609,15 @@ def build_one(name, sp, out_dir):
                     t = regrade(t, fills, outline)
                 rendered.append(t)
                 continue
+            if sp.get('native'):   # the font's own white / cyan bottom row / black (font 309 captions)
+                t = font.render(ln, spacing)
+                if scale != 1:
+                    t = t.resize((t.width * scale, t.height * scale), Image.NEAREST)
+                rendered.append(t)
+                continue
             t = recolor(font.render(ln, spacing), fill, outline)
             if shade and sp.get('shadow', True):
-                t = add_shadow(t, fill, shade)
+                t = add_shadow(t, fill, shade, bottom=sp.get('shade_bottom', False))
             if sp.get('colors') == 'rows':
                 t = regrade(t, fills, outline)
             if scale != 1:
@@ -1217,10 +1671,10 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         defaults = spec.get('_defaults', {})
         for name, sp in spec.items():
-            if name.startswith('_') or (only and name not in only):
+            if name.startswith('_') or (only and name.split('#')[0] not in only):
                 continue
             build_one(name, dict(defaults, **sp), out_dir)
-        names = [k for k in spec if not k.startswith('_') and (not only or k in only)]
+        names = [k for k in spec if not k.startswith('_') and '#' not in k and (not only or k in only)]
         print('built', len(names))
         preview(names, out_dir, os.path.join(ROOT, 'work', 'retext_preview.png'))
 

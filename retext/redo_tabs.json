@@ -1,0 +1,292 @@
+{
+ "_": "tabs from the old Russian mod (blurry vector lettering) redrawn in the game fonts: icon on top, white label at the bottom",
+ "_defaults": {
+  "valign": "bottom",
+  "erase": "mask-fill",
+  "fit": "image"
+ },
+ "uiqT1.png": {
+  "text": "КВЕСТЫ",
+  "band": 34,
+  "native": true
+ },
+ "uiqT2.png": {
+  "text": "СОВЕТЫ",
+  "band": 34,
+  "native": true
+ },
+ "uiqT3.png": {
+  "text": "СПРАВКА",
+  "band": 34,
+  "native": true
+ },
+ "uiqT4.png": {
+  "text": "КАРТЫ",
+  "band": 34,
+  "native": true
+ },
+ "uiqT5.png": {
+  "text": "СЕМЬЯ",
+  "band": 34,
+  "native": true
+ },
+ "uiqT6.png": {
+  "text": "ДРУЗЬЯ",
+  "band": 34,
+  "native": true
+ },
+ "uiqT7.png": {
+  "text": "ГИЛЬДИЯ",
+  "band": 34,
+  "native": true
+ },
+ "PetTab0.png": {
+  "text": "СЕЛЕКЦИЯ",
+  "band": 29,
+  "native": true
+ },
+ "PetTab1.png": {
+  "text": "КОМАНДЫ",
+  "band": 29,
+  "native": true
+ },
+ "PetTab2.png": {
+  "text": "АПГРЕЙД",
+  "band": 29,
+  "native": true
+ },
+ "PetTab3.png": {
+  "text": "ДАННЫЕ",
+  "band": 29,
+  "native": true
+ },
+ "UIAnvilBodyCraftTabs1.png": {
+  "text": "КРАФТ",
+  "band": 29,
+  "native": true
+ },
+ "UIAnvilBodyCraftTabs2.png": {
+  "text": "ПРОИЗВ.",
+  "band": 29,
+  "native": true
+ },
+ "UIinventoryEquipTabs1.png": {
+  "text": "ЭКИП",
+  "band": 29,
+  "native": true
+ },
+ "UIinventoryEquipTabs2.png": {
+  "text": "ИНСТР.",
+  "band": 29,
+  "native": true
+ },
+ "UIinventoryEquipTabs3.png": {
+  "text": "ЕДА",
+  "band": 29,
+  "native": true
+ },
+ "Gtab.png": {
+  "mode": "panel",
+  "text": "ВСЕ|ПРИЗЫ",
+  "box": [
+   4,
+   37,
+   47,
+   66
+  ],
+  "fonts": [
+   309
+  ],
+  "spacing": 0,
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "erase": "interp",
+  "limit": 200,
+  "lo": 30,
+  "gap": 1,
+  "rings": []
+ },
+ "PetStorageTab1.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "erase": "text",
+  "text": "СТР. 1",
+  "box": [
+   8,
+   11,
+   68,
+   26
+  ]
+ },
+ "PetStorageTab2.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "erase": "text",
+  "text": "СТР. 2",
+  "box": [
+   8,
+   11,
+   68,
+   26
+  ]
+ },
+ "PetStorageTab3.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "erase": "text",
+  "text": "СТР. 3",
+  "box": [
+   8,
+   11,
+   68,
+   26
+  ]
+ },
+ "PetStorageTab4.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "fill": "#ffffff",
+  "outline": "#000000",
+  "flat": true,
+  "erase": "text",
+  "text": "МУСОР",
+  "box": [
+   8,
+   11,
+   68,
+   26
+  ]
+ },
+ "PetDBtab1.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "outline": "auto",
+  "erase": "text",
+  "anysat": true,
+  "text": "СКЛАД",
+  "box": [
+   21,
+   12,
+   96,
+   28
+  ]
+ },
+ "PetDBtab2.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "outline": "auto",
+  "erase": "text",
+  "anysat": true,
+  "text": "ГЕНЫ",
+  "box": [
+   26,
+   12,
+   96,
+   28
+  ]
+ },
+ "PetDBtab3.png": {
+  "mode": "panel",
+  "fonts": [
+   591
+  ],
+  "outline": "auto",
+  "erase": "text",
+  "anysat": true,
+  "text": "СИЯЮЩИЕ",
+  "box": [
+   30,
+   12,
+   96,
+   28
+  ]
+ },
+ "SkillInfo3.png": {
+  "mode": "panel",
+  "fonts": [
+   591,
+   472,
+   109
+  ],
+  "fill": "#ffffff",
+  "outline": "auto",
+  "flat": true,
+  "erase": "clear",
+  "text": "Инфо|игрока",
+  "box": [
+   30,
+   2,
+   76,
+   35
+  ]
+ },
+ "SkillInfo4.png": {
+  "mode": "panel",
+  "fonts": [
+   591,
+   472,
+   109
+  ],
+  "fill": "#ffffff",
+  "outline": "auto",
+  "flat": true,
+  "erase": "clear",
+  "text": "Инфо|навыки",
+  "box": [
+   34,
+   2,
+   76,
+   35
+  ]
+ },
+ "SkillInfo5.png": {
+  "mode": "panel",
+  "fonts": [
+   591,
+   472,
+   109
+  ],
+  "fill": "#ffffff",
+  "outline": "auto",
+  "flat": true,
+  "erase": "text",
+  "text": "Инфо|склада",
+  "box": [
+   32,
+   2,
+   76,
+   35
+  ],
+  "anysat": true,
+  "clear": [
+   [
+    28,
+    2,
+    76,
+    35
+   ]
+  ]
+ }
+}
