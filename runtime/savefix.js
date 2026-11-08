@@ -88,6 +88,17 @@
       // AFK target is a monster id: a Russian one makes the game stop
       var t = RU.attr('AFKtarget'), E = HX['com.stencyl.Engine'];
       if (typeof t === 'string' && CYR.test(t) && E && E.engine) E.engine.gameAttributes.h.AFKtarget = toEn(t);
+      // star signs unlocked by an older build while Russian was on got Russian keys
+      var ss = RU.attr('StarSignsUnlocked'), sh = ss && ss.h;
+      if (sh) for (var sk in sh) {
+        if (!CYR.test(sk)) continue;
+        var se = toEn(sk);
+        if (se !== sk && !CYR.test(se)) {
+          if (!Object.prototype.hasOwnProperty.call(sh, se)) sh[se] = sh[sk];
+          delete sh[sk];
+          if (RU.logf) RU.logf('star sign ' + sk + ' -> ' + se);
+        }
+      }
       var q = RU.attr('QuestHelperMenu');
       if (!Array.isArray(q)) return;
       for (var i = 0; i < q.length; i++) {

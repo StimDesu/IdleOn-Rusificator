@@ -179,11 +179,31 @@
       }
     }
 
+    // List columns the code uses as keys of maps kept in the save: StarSigns[i][0] is looked
+    // up in StarSignsUnlocked ("The_Buff_Guy": 1), so a translated name makes every star sign
+    // look locked and unlocking one writes a Russian key. They are drawn translated instead.
+    var KEY_COLUMNS = { StarSigns: 0 };
+    // maps the save keeps, keyed by ids from the data
+    var SAVE_MAPS = ['StarSignsUnlocked', 'Cards', 'KRbest', 'FarmCrop', 'WeeklyBoss', 'ArcUnclaim'];
+    function collectIdKeys() {
+      var cl = RU.attr('CustomLists'), h = cl && (cl.h || cl);
+      for (var name in KEY_COLUMNS) {
+        var list = h && h[name], col = KEY_COLUMNS[name];
+        if (!Array.isArray(list)) continue;
+        for (var i = 0; i < list.length; i++) if (list[i] && typeof list[i][col] === 'string') keys.add(list[i][col]);
+      }
+      SAVE_MAPS.forEach(function (m) {
+        var v = RU.attr(m), c = v && (v.h || v);
+        if (c && typeof c === 'object' && !Array.isArray(c)) for (var k in c) keys.add(k);
+      });
+    }
+
     function applyData() {
       revertData();
       if (!RU.isRU()) return;
       keys = new Set();
       eachRoot(function (v) { collectKeys(v, 0); });
+      collectIdKeys();
       applyItems();
       eachRoot(function (v) { replaceIn(v, 0); });
       RU.stats.data = applied.length;
