@@ -694,15 +694,21 @@ def inpaint_rows(img, box):
                 px[k, y] = tuple(int(round(l[i] + (r[i] - l[i]) * t)) for i in range(4))
 
 
-def tint(t, fill, shade, outline):
+def tint(t, fill, shade, outline, gradient=None):
     """font colours -> the original lettering's colours (white body, shade, dark outline)"""
     px = t.load()
+    body_rows = [y for y in range(t.height) if any(px[x, y][3] and lum(px[x, y][:3]) >= 60
+                                                    for x in range(t.width))]
+    top, bottom = (body_rows[0], body_rows[-1]) if body_rows else (0, max(0, t.height - 1))
     for y in range(t.height):
         for x in range(t.width):
             c = px[x, y]
             if not c[3]:
                 continue
-            if is_white_font(c):
+            if gradient and lum(c[:3]) >= 60:
+                i = round((y - top) / max(1, bottom - top) * (len(gradient) - 1))
+                n = gradient[max(0, min(len(gradient) - 1, i))]
+            elif is_white_font(c):
                 n = fill
             elif lum(c) < 60:
                 n = outline
@@ -779,7 +785,8 @@ def build_button(name, sp, src, img, out_dir, save=True):
         rendered = [font.render(ln, spacing) for ln in lines]
         if max(t.width for t in rendered) * sp.get('px', 1) <= maxw:
             break
-    rendered = [tint(t, fill, shade, outl) for t in rendered]
+    gradient = [hexcol(c) for c in sp.get('gradient', [])]
+    rendered = [tint(t, fill, shade, outl, gradient) for t in rendered]
     if sp.get('px', 1) > 1:
         k = sp['px']
         rendered = [t.resize((t.width * k, t.height * k), Image.NEAREST) for t in rendered]

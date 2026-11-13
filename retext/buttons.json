@@ -8,6 +8,36 @@
  "Benter.png": {
   "text": "ВОЙТИ"
  },
+ "CaveEnter.png": {
+  "text": "ВОЙТИ",
+  "wbox": [
+   17,
+   21,
+   61,
+   32
+  ],
+  "box": [
+   14,
+   19,
+   64,
+   35
+  ],
+  "light": 220,
+  "gradient": [
+   "#f0ffca",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#f0ffca",
+   "#f0ffca",
+   "#f0ffca",
+   "#f0ffca",
+   "#f0ffca",
+   "#9ee8c3"
+  ],
+  "dy": 1
+ },
  "UIreturn.png": {
   "text": "НАЗАД"
  },
