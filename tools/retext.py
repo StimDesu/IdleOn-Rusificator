@@ -1677,13 +1677,21 @@ def main():
         out_dir = os.path.join(ROOT, 'pak', 'assets', 'data', 'ru')
         os.makedirs(out_dir, exist_ok=True)
         defaults = spec.get('_defaults', {})
+        # A bulk rebuild with old specs must not overwrite approved artwork.
+        # Explicit filenames still allow an intentional revision.
+        ledger = os.path.join(ROOT, 'retext', 'reviewed.json')
+        if not only and os.path.isfile(ledger):
+            with open(ledger, encoding='utf-8') as file:
+                reviewed = json.load(file)
+            spec = {k: v for k, v in spec.items() if k.split('#')[0] not in reviewed}
         for name, sp in spec.items():
             if name.startswith('_') or (only and name.split('#')[0] not in only):
                 continue
             build_one(name, dict(defaults, **sp), out_dir)
         names = [k for k in spec if not k.startswith('_') and '#' not in k and (not only or k in only)]
         print('built', len(names))
-        preview(names, out_dir, os.path.join(ROOT, 'work', 'retext_preview.png'))
+        if names:
+            preview(names, out_dir, os.path.join(ROOT, 'work', 'retext_preview.png'))
 
 
 if __name__ == '__main__':

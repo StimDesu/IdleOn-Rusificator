@@ -52,15 +52,5 @@
   "big": true,
   "fill": "#fff9b0",
   "outline": "#1c1406"
- },
- "Popup17.png": {
-  "text": "ДАРОМ!",
-  "erase": "rows-fill",
-  "box": [
-   3,
-   4,
-   82,
-   24
-  ]
  }
 }
